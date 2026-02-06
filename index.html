@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day Sunshine 🌹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+body{
+  background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+  overflow-x:hidden;
+  color:#fff;
+  text-align:center;
+}
+
+/* Floating roses */
+.rose-fall{
+  position: fixed;
+  top: -50px;
+  font-size: 24px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall{
+  to{
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* Main container */
+.container{
+  padding: 60px 20px;
+}
+
+h1{
+  font-size:3rem;
+  text-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+h2{
+  margin-top:10px;
+  font-weight:400;
+}
+
+/* Heart rose */
+.big-rose{
+  font-size:90px;
+  margin:30px 0;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.15);}
+  100%{transform:scale(1);}
+}
+
+/* Glass card */
+.card{
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+  border-radius:25px;
+  padding:30px;
+  max-width:550px;
+  margin:auto;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+}
+
+p{
+  font-size:1.15rem;
+  line-height:1.8;
+}
+
+/* Button */
+button{
+  margin-top:25px;
+  padding:14px 35px;
+  border:none;
+  border-radius:40px;
+  background:#fff;
+  color:#ff4d6d;
+  font-size:1rem;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+  background:#ffe3ea;
+}
+
+/* Hidden message */
+.secret{
+  display:none;
+  margin-top:25px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+footer{
+  margin-top:50px;
+  font-size:0.9rem;
+  opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Happy Rose Day 🌹</h1>
+  <h2>To My Sunshine ☀️</h2>
+
+  <div class="big-rose">🌹</div>
+
+  <div class="card">
+    <p>
+      Dear <b>Musfika</b> 💖,<br><br>
+      Just like a rose adds beauty to the world,<br>
+      you add warmth, happiness and light to my life ☀️<br><br>
+      You are not just special,<br>
+      you are my <b>Sunshine</b> — always ✨
+    </p>
+
+    <button onclick="showLove()">Tap for a Secret 🌹</button>
+
+    <div class="secret" id="secret">
+      <p>
+        🌹 I promise to protect your smile,<br>
+        respect your heart,<br>
+        and care for you every day 💕<br><br>
+        You mean more to me than words can say.
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    Made with ❤️ only for Musfika (Sunshine)
+  </footer>
+</div>
+
+<script>
+/* Secret message */
+function showLove(){
+  document.getElementById("secret").style.display="block";
+}
+
+/* Falling roses */
+for(let i=0;i<25;i++){
+  let rose=document.createElement("div");
+  rose.className="rose-fall";
+  rose.innerHTML="🌹";
+  rose.style.left=Math.random()*100+"vw";
+  rose.style.animationDuration=5+Math.random()*5+"s";
+  rose.style.fontSize=20+Math.random()*20+"px";
+  document.body.appendChild(rose);
+}
+</script>
+
+</body>
+</html>
